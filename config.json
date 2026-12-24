@@ -1,0 +1,50 @@
+{
+  "series_name": "Batauli ka Sherlock",
+  "brand_name": "Viraat Gupta",
+  "instagram_handle": "@Viraat1111",
+  "platforms": {
+    "facebook_profile": "Viraat Gupta",
+    "facebook_page": "Viraat Gupta",
+    "instagram": "@Viraat1111"
+  },
+  "video": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "max_duration_seconds": 175,
+    "aspect_ratio": "9:16"
+  },
+  "drive_folders": {
+    "root": "115YVpfBzf_d2vUZYjYxxkljWfib5ED29",
+    "final_videos": "1JP3N7j6apXdwUtbsjzZN40ZPQvgXSSRf",
+    "shots": "1GhLETK5zU_ZeAOHexfS5U9PRvZipORFJ",
+    "awaaz": "1PonSAS5zXAruS1Zrl1bPnPyCwTuhtG2U",
+    "code_and_fonts": "120LzUHtnwmtwg-7J9Crinpf-F8MBgvvQ"
+  },
+  "voices": {
+    "narrator": {
+      "voice_name": "Charon",
+      "style": "Deep, engaging storyteller voice in natural conversational Hindi"
+    },
+    "sherlock": {
+      "voice_name": "Umbriel",
+      "style": "Sharp, witty, confident desi detective in natural conversational Hindi"
+    },
+    "sidekick": {
+      "voice_name": "Zephyr",
+      "style": "Curious, energetic young companion in natural conversational Hindi"
+    },
+    "female_lead": {
+      "voice_name": "Sulafat",
+      "style": "Warm, expressive, clever conversational Hindi"
+    },
+    "kid": {
+      "voice_name": "Leda",
+      "style": "Playful, inquisitive child in natural Hindi"
+    }
+  },
+  "schedule": {
+    "daily_post_time_ist": "21:30",
+    "long_video_time_ist": "18:00"
+  }
+}

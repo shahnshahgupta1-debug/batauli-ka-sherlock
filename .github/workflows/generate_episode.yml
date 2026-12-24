@@ -1,0 +1,47 @@
+name: Generate Batauli ka Sherlock Episode
+
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "Episode folder under episodes/ (e.g. ep01_part1)"
+        required: true
+        default: "ep01_part1"
+
+jobs:
+  build-video:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install FFmpeg, Noto Devanagari fonts, and Python deps
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-noto-core
+          pip install -r requirements.txt
+
+      - name: Generate Gemini TTS Voices
+        env:
+          GEMINI_API_KEY: ${{ secrets.BATAULI_GEMINI_API_KEY }}
+        run: python scripts/generate_voices.py "episodes/${{ inputs.episode }}"
+
+      - name: Generate Cloudflare FLUX Images
+        env:
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+        run: python scripts/generate_images.py "episodes/${{ inputs.episode }}"
+
+      - name: Assemble 9:16 Comic Video
+        run: python scripts/assemble_video.py "episodes/${{ inputs.episode }}"
+
+      - name: Upload Final Video Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.episode }}-video
+          path: episodes/${{ inputs.episode }}/*_final.mp4
