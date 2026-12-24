@@ -1,0 +1,8 @@
+.env
+__pycache__/
+*.pyc
+episodes/*/build/
+episodes/*/raw_shots/
+episodes/*/audio/
+episodes/*/*.mp4
+output/
